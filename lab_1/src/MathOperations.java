@@ -18,7 +18,7 @@ public class MathOperations {
     public static int squareArea(int side){
         return side*side;
     }
-    public static int squarePerimetr(int side){
+    public static int squarePerimeter(int side){
         return 4*side;
     }
     public static double findHypotenuse(double a, double b){

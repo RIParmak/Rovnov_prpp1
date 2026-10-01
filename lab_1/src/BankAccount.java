@@ -28,7 +28,7 @@ public class BankAccount {
         if (balance<0) System.out.println("Ошибка: Неверное значение баланса");
         if(balance>=0&&amount>0) balance+=amount;
     }
-    public void withderaw(double amount){
+    public void withdraw(double amount){
         if(balance<0) System.out.println("Ошибка: Неверное значение баланса");
         if(amount<=0) System.out.println("Ошибка: Неверное значение списания");
         if(balance>=0&&amount>0)
