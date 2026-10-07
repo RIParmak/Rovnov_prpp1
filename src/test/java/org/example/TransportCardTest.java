@@ -102,5 +102,32 @@ class TransportCardTest {
         assertEquals(500,b.getBalance());
         assertEquals(455,a.getBalance());
     }
-
+    //Перевод самому себе
+    @Test
+    void transferToOne() {
+        TransportCard a = new TransportCard("Ivanov", 500);
+        assertFalse(a.transferTo(a,100));
+    }
+    //Перевод отрицательной суммы
+    @Test
+    void transferToAnotherUserWithANegativeAmountOr() {
+        TransportCard a = new TransportCard("Ivanov", 500);
+        TransportCard b = new TransportCard("Ivanov", 500);
+        assertEquals(500,a.getBalance());
+        assertEquals(500,b.getBalance());
+        assertFalse(a.transferTo(b,-100));
+        assertEquals(500,a.getBalance());
+        assertEquals(500,b.getBalance());
+    }
+    //Перевод суммы превосходящей баланс
+    @Test
+    void transferToAnotherUserWithASmallBalance() {
+        TransportCard a = new TransportCard("Ivanov", 500);
+        TransportCard b = new TransportCard("Ivanov", 500);
+        assertEquals(500,a.getBalance());
+        assertEquals(500,b.getBalance());
+        assertFalse(a.transferTo(b,1000));
+        assertEquals(500,a.getBalance());
+        assertEquals(500,b.getBalance());
+    }
 }

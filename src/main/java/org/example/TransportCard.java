@@ -72,9 +72,17 @@ public class TransportCard {
             return spent/trips;
         return 0;
     }
-
+    /*
+        При делении spent/trips всегда бы происходило целочисленное деление, как операция с 2 целыми числами. При таком делении теряется остаток.
+        В таком случае по средней стоимости поездки и количеству поездок, невозможно восстановить потраченные средства за все поездки, при большем количестве поездок важно более точное значение
+        double getAverageFare() {
+            if (trips != 0)
+                return (double) spent / trips;
+            return 0.0;
+        }
+    */
     public boolean transferTo(TransportCard other, int amount){
-        if(amount<=0||amount>balance)return false;
+        if(amount<=0||amount>balance||other==this)return false;
         balance-=amount;
         other.balance+=amount;
         return true;
